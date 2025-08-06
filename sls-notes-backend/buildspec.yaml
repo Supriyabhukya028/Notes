@@ -1,0 +1,23 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo Installing serverless 
+      - npm install -g serverless
+
+  pre_build:
+    commands:
+      - echo npm dependencies
+      - npm install
+
+  build:
+    commands:
+      - echo deployment started on `date`
+      - echo deploying with the serverless
+      - sls deploy --verbose -s prod
+
+  post_build:
+    commands:
+      - echo deplpyemtn completed on `date`
+    
